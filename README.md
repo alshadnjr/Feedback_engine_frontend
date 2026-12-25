@@ -6,9 +6,11 @@
 
 **Turning Store Chatter Into Action — The Voice-of-Store Intelligence Platform**
 
-[![CI](https://github.com/AdhityaSreenivas/Feedback_engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AdhityaSreenivas/Feedback_engine/actions/workflows/ci.yml)
+[![CI](https://github.com/alshadnjr/Feedback_engine_frontend/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alshadnjr/Feedback_engine_frontend/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![Streamlit 1.35+](https://img.shields.io/badge/Dashboard-Streamlit_1.35%2B-FF4B4B?logo=streamlit&logoColor=white)
+
+> **Fork Notice & Attribution:** This repository (`alshadnjr/Feedback_engine_frontend`) is a fork snapshot of [`AdhityaSreenivas/Feedback_engine`](https://github.com/AdhityaSreenivas/Feedback_engine) at commit `02d4b6e`. **All 14 commits in this repository snapshot were authored by AdhityaSreenivas.** No code contributions in this fork snapshot are claimed by `alshadnjr`.
 
 *A multilingual Voice-of-Store intelligence platform that turns noisy retail feedback across reviews, app ratings, store-staff chat, and call transcripts into safety triage alerts, exposure-adjusted anomaly signals, five-team work queues, and 1-page regional action briefs.*
 
@@ -421,6 +423,12 @@ Detailed threat model, trust boundaries, and known residual risks (e.g., no buil
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Setup, testing, data provenance & PR standards |
 
 ---
+
+## Author and Attribution
+
+- **Author:** **AdhityaSreenivas** ([github.com/AdhityaSreenivas](https://github.com/AdhityaSreenivas)) — authored all 14 commits in this repository snapshot (`git shortlog -sne` on `main`).
+- **Upstream repository:** [`AdhityaSreenivas/Feedback_engine`](https://github.com/AdhityaSreenivas/Feedback_engine)
+- **Fork notice:** `alshadnjr/Feedback_engine_frontend` is a fork snapshot maintained at commit `02d4b6e`; `alshadnjr` claims no code contributions in this snapshot.
 
 ## Contributing, Acknowledgements and Citation
 
