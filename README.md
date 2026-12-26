@@ -4,7 +4,9 @@
 (app reviews, online reviews, call-centre tickets and staff shift notes, in English, Hinglish and
 transliterated Indian languages), labels every record, routes it to the team that owns it, escalates safety
 risks, writes a one-page brief per region, and flags a problem at one store before it spreads.
-Team ZE26R13's submission for **ZENITH'26 RT-05 (R5): Voice of Store**.
+Team ZE26R13's submission for **ZENITH'26 RT-05 (R5): Voice of Store**. **This is a team project** co-authored by `AdhityaSreenivas` and `S.Alshadh` (`alshadnjr@gmail.com`).
+
+**Live demo:** [https://feedbackengine.perfectionists.me](https://feedbackengine.perfectionists.me)
 
 `python 3.11` · `pandas` · `scikit-learn` · `scipy` · `streamlit` · `offline: no network, no downloaded model, no GPU`
 
@@ -614,7 +616,20 @@ folds); see the [model card](FULL_CODE/docs/r5/MODEL_CARD.md).
   placement, model setup (trained at run time, nothing to download), generating the outputs, re-running
   the detector, and the causal statement.
 
-## 11. Further documentation
+## 11. Team Project and My Contributions
+
+**Feedback Engine is a team project** built by **Team ZE26R13** (`AdhityaSreenivas` and `S.Alshadh`). On `main` (`3c959b8`), git history records **88 commits by `S.Alshadh <alshadnjr@gmail.com>`** (76 non-merge, 12 merges) and **76 commits by `AdhityaSreenivas`**.
+
+### My Contributions (`alshadnjr@gmail.com`)
+
+Based strictly on non-merge commits authored by `alshadnjr@gmail.com` on `main`:
+
+- **Pre-Round-2 ingestion, policy, scale, and readiness (Dec 6, 2026):** Hardened Round 2 schema, timestamp, channel, and alias handling (`e992fcd`, `9b8b1a3`); added multilingual context-aware safety guardrails and challenge pack (`5d55d0b`, `4261b32`); added Statistical Validation v2 and EB prior fixes (`ad6fa26`); added 40k synthetic capacity generator and benchmark (`8313c49`); added incident challenge suite A-H (`84c0911`), annotation/split/MuRIL verification docs (`ceecedf`), judge walkthrough and KPI reconciliation tests (`56ce0f1`, `eef4beb`), and Pre-Round-2 Readiness Report (`21c49c0`, `8f420b3`).
+- **RT-05 product layer, design system, and briefs (Dec 18, 2026):** Built the Feedback Engine design system with bundled IBM Plex fonts, logo, and Phosphor icons (`b7db8e8`, `88d0b4e`); built the dashboard data layer, grouped navigation, redesigned pages, charts, and issue taxonomy (`e0e2720`, `d6c2f6a`); redesigned the one-page regional brief PDF with charts and sections (`435750c`); added the custom dataset lab (`3cc9ec0`, `98e5cdb`), persistent human review workflow (`8153ebf`), six-dimension model credibility and judge-demo experiments (`0816b9a`, `f5ffa35`), RT-05 requirement traceability (`dc41a3f`), and guided judge demonstration mode (`4c69241`).
+- **Role-based sign-in, personas, and security hardening (Dec 18-19, 2026):** Implemented roles, `scrypt` sign-in, sessions, audit log, and data-layer access scoping behind `ENABLE_PERSONAS` (`cde13f1`, `43af5f3`, `8a4a458`); added the judge demo account and View-as hub (`7b2228a`); masked PII in audit details and reroute reasons (`788437d`); redesigned and centered the sign-in page to fit laptop viewports with role radio cards and custom animation (`a7a4372`, `8fdc806`, `9110cd6`, `149845c`, `8730a23`); scoped function-owner writes and reroutes (`7c7c074`); made the SQLite audit log append-only via triggers (`ee08608`); added the Sunday cut-off disclosure in PDF briefs and UI (`c43a8b3`); and added shared UI polish across pages (`6ca76b7`).
+- **Classifier consistency, verification, packaging, and docs (Dec 18-19, 2026):** Enforced one issue type per identical text and regenerated submission files (`99ca82f`); re-ran master audit folds and detector seeds `5001-5036` (`3bdb847`, `6d5b39a`); built `verify_all.py` to check every graded claim in one command and isolate `evaluate.py` in a temp folder (`662eac2`, `a3aed3b`); pinned `requirements.txt` and `ZE26R13_RT05` zip metadata (`8d3edbb`); wrote Playwright E2E, axe, concurrency, and viewport suites (`f6dec27`, `28279ad`, `12ca616`, `6600388`, `51c51ed`, `1d6944d`, `546002b`); and updated README, DESIGN.md, and measured limitation docs (`9335756`, `9d2f469`, `462eb48`, `455c1eb`, `323c258`).
+
+## 12. Further documentation
 
 - [FULL_CODE/docs/r5/PROJECT_REPORT.md](FULL_CODE/docs/r5/PROJECT_REPORT.md): the complete project report: tech stack, phase log, accuracy, detector results, tests and limitations, every number labelled
 - [FULL_CODE/AGENTS.md](FULL_CODE/AGENTS.md): a short map of the repository and its rules for AI agents and automated reviewers
