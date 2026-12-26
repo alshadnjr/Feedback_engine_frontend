@@ -1,14 +1,26 @@
 # Feedback Engine: RT-05 Voice of Store
 
+**Live demo:** [https://feedbackengine.perfectionists.me](https://feedbackengine.perfectionists.me)
+
 **Turn store chatter into a weekly action list.** Feedback Engine reads noisy, multilingual store feedback
 (app reviews, online reviews, call-centre tickets and staff shift notes, in English, Hinglish and
 transliterated Indian languages), labels every record, routes it to the team that owns it, escalates safety
 risks, writes a one-page brief per region, and flags a problem at one store before it spreads.
 Team ZE26R13's submission for **ZENITH'26 RT-05 (R5): Voice of Store**. **This is a team project** co-authored by `AdhityaSreenivas` and `S.Alshadh` (`alshadnjr@gmail.com`).
 
-**Live demo:** [https://feedbackengine.perfectionists.me](https://feedbackengine.perfectionists.me)
-
 `python 3.11` · `pandas` · `scikit-learn` · `scipy` · `streamlit` · `offline: no network, no downloaded model, no GPU`
+
+## Live Demo Walkthrough
+
+![Live walkthrough of feedbackengine.perfectionists.me](demo/demo.gif)
+
+[Watch full 60-second MP4 walkthrough](demo/demo.mp4)
+
+Recorded from the live hosted deployment at [https://feedbackengine.perfectionists.me](https://feedbackengine.perfectionists.me) using the password-free **Sign in as the judge** button (no passwords or personal data shown). On the hosted deployment:
+
+- The app runs in **view-only demo mode** (*"saving, assigning and user changes are switched off"*). Local runs with `ENABLE_PERSONAS=1` use a writable SQLite store.
+- The sign-in page presents **six role radio cards** (Executive, Regional Manager, Store Manager, Function Owner, Call-Centre Supervisor, Admin / Data Analyst) plus the one-click judge account.
+- Signing in as the judge exposes **26 sidebar pages** matching `roles.py` / `shell.py`: **Home** (`1`), **Judge role pages** (`10`: Judge hub, Executive overview, My store, My work queue, Reroute requests, Call-centre desk, Duplicate groups, Admin console, Users and roles, Audit log), and **Dashboard pages** (`15`: Judge demo, Operational overview, Regional brief, Emerging issues, Safety review queue, Team action queues, Incident explorer, Store network, Classify a record, Model & evaluation lab, Model credibility, As-of replay, Issue taxonomy, Custom dataset lab, Requirement coverage).
 
 ![Home page of the Feedback Engine dashboard](FULL_CODE/docs/r5/screenshots/home.png)
 
@@ -618,9 +630,11 @@ folds); see the [model card](FULL_CODE/docs/r5/MODEL_CARD.md).
 
 ## 11. Team Project and My Contributions
 
-**Feedback Engine is a team project** built by **Team ZE26R13** (`AdhityaSreenivas` and `S.Alshadh`). On `main` (`3c959b8`), git history records **88 commits by `S.Alshadh <alshadnjr@gmail.com>`** (76 non-merge, 12 merges) and **76 commits by `AdhityaSreenivas`**.
+**Feedback Engine is a team project** built by **Team ZE26R13** (`AdhityaSreenivas` and `S.Alshadh`). On `main` (`3c959b8`), git history records **76 commits (88 including merges)** by `S.Alshadh <alshadnjr@gmail.com>` and **76 commits by `AdhityaSreenivas`**.
 
 ### My Contributions (`alshadnjr@gmail.com`)
+
+Commit history on `main`: [https://github.com/alshadnjr/Feedback_engine/commits/main?author=alshadnjr](https://github.com/alshadnjr/Feedback_engine/commits/main?author=alshadnjr) — **76 commits (88 including merges)**.
 
 Based strictly on non-merge commits authored by `alshadnjr@gmail.com` on `main`:
 
