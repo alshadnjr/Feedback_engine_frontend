@@ -16,11 +16,10 @@ Team ZE26R13's submission for **ZENITH'26 RT-05 (R5): Voice of Store**. **This i
 
 [Watch full 60-second MP4 walkthrough](demo/demo.mp4)
 
-Recorded from the live hosted deployment at [https://feedbackengine.perfectionists.me](https://feedbackengine.perfectionists.me) using the password-free **Sign in as the judge** button (no passwords or personal data shown). On the hosted deployment:
+Recorded from the live hosted deployment at [https://feedbackengine.perfectionists.me](https://feedbackengine.perfectionists.me) using the password-free **Sign in as the judge** button (no passwords, loading screens, or personal data shown). The 60-second captioned walkthrough covers five fully loaded pages: **Executive overview**, **Operational overview**, **Regional brief**, **Safety review queue**, and **Incident explorer** (*Emerging issues* was omitted from the recording because it returned an HTTP 502 connection error on the hosted deployment while re-running the detector live).
 
-- The app runs in **view-only demo mode** (*"saving, assigning and user changes are switched off"*). Local runs with `ENABLE_PERSONAS=1` use a writable SQLite store.
-- The sign-in page presents **six role radio cards** (Executive, Regional Manager, Store Manager, Function Owner, Call-Centre Supervisor, Admin / Data Analyst) plus the one-click judge account.
-- Signing in as the judge exposes **26 sidebar pages** matching `roles.py` / `shell.py`: **Home** (`1`), **Judge role pages** (`10`: Judge hub, Executive overview, My store, My work queue, Reroute requests, Call-centre desk, Duplicate groups, Admin console, Users and roles, Audit log), and **Dashboard pages** (`15`: Judge demo, Operational overview, Regional brief, Emerging issues, Safety review queue, Team action queues, Incident explorer, Store network, Classify a record, Model & evaluation lab, Model credibility, As-of replay, Issue taxonomy, Custom dataset lab, Requirement coverage).
+- **View-only hosted demo:** The hosted app displays *"saving, assigning and user changes are switched off"* on synthetic organiser-generated RT-05 data. Local runs with `ENABLE_PERSONAS=1` use a writable SQLite store.
+- **Role-based access:** Sign-in offers six roles plus the one-click judge account. The sidebar exposes **26 visible pages** (`1` Home, `10` role pages, and `15` dashboard pages). *Note:* the Judge hub tile currently displays **17** dashboard pages because `personas/ui/pages.py` excludes `"signin"` and the 10 role pages but also counts the `"login"` route alias registered in `personas/ui/shell.py` (`1` Home + `15` dashboard pages + `1` alias = `17`).
 
 ![Home page of the Feedback Engine dashboard](FULL_CODE/docs/r5/screenshots/home.png)
 
