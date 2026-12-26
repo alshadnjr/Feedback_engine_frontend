@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import gc
+import os
 import tempfile
 from pathlib import Path
 
@@ -17,7 +19,7 @@ from ..review_store import LINK_VERDICTS
 from ..view_model import TREND_SYMBOL, escalation_rule
 from . import theme as T
 from . import viz as V
-from .context import AppContext, read_json
+from .context import REPO, AppContext, read_json
 from .flows import evidence_flow
 from .review import review_panel, review_table, store
 
@@ -166,9 +168,75 @@ def render_brief(ctx: AppContext, week: str) -> None:
 
 
 # emerging issues
-@st.cache_resource(show_spinner="Re-running the detector on data up to this Sunday", max_entries=6)
-def _detect(_ctx: AppContext, week: str):
-    return run_week(_ctx.bundle, week, cfg=detector_settings(), cache=ModelCache())
+CANDIDATE_COLS = [
+    "store",
+    "store_name",
+    "type",
+    "n",
+    "n_conf",
+    "expected",
+    "surprise",
+    "ramp",
+    "chain_ratio",
+    "downweight",
+    "score",
+]
+
+
+def _precomputed_candidates_path() -> Path:
+    custom = os.environ.get("R5_EMERGING_CANDIDATES")
+    return Path(custom) if custom else (REPO / "submission" / "R5_emerging_candidates.csv")
+
+
+def load_precomputed_candidates(week: str, path: Path | None = None) -> pd.DataFrame | None:
+    """Load precomputed detector candidate rows for ``week`` without retraining the classifier."""
+    target = path if path is not None else _precomputed_candidates_path()
+    if not target.is_file():
+        return None
+    df = pd.read_csv(target)
+    if "as_of_week_start" not in df.columns or not set(CANDIDATE_COLS).issubset(df.columns):
+        return None
+    sub = df[df["as_of_week_start"].astype(str) == str(week)]
+    if sub.empty:
+        return None
+    return sub[CANDIDATE_COLS].reset_index(drop=True)
+
+
+def _live_detect_disabled() -> bool:
+    """Disable in-request classifier retraining on low-memory hosted demos."""
+    return (
+        os.environ.get("R5_DISABLE_LIVE_DETECT") == "1"
+        or os.environ.get("DEMO_READONLY") == "1"
+    )
+
+
+def _slim_candidates(df: pd.DataFrame) -> pd.DataFrame:
+    if df is None or df.empty:
+        return pd.DataFrame(columns=CANDIDATE_COLS)
+    return df[CANDIDATE_COLS].copy().reset_index(drop=True)
+
+
+def _detect_candidates(_ctx: AppContext, week: str) -> pd.DataFrame | None:
+    """Return scored detector candidates for ``week`` without retaining fitted models in RAM."""
+    precomputed = load_precomputed_candidates(week)
+    if precomputed is not None:
+        return precomputed
+    if _live_detect_disabled():
+        return None
+    cache = ModelCache()
+    res = run_week(_ctx.bundle, week, cfg=detector_settings(), cache=cache)
+    try:
+        return _slim_candidates(res.candidates)
+    finally:
+        # Release the fitted TF-IDF + calibrated SVM artifacts immediately so
+        # low-memory containers do not retain multi-hundred-MB models per week.
+        del res, cache
+        gc.collect()
+
+
+@st.cache_data(show_spinner="Re-running the detector on data up to this Sunday", max_entries=26)
+def _detect(week: str) -> pd.DataFrame | None:
+    return _detect_candidates(st.session_state["_ctx"], week)
 
 
 def render_emerging(ctx: AppContext, week: str) -> None:
@@ -202,10 +270,19 @@ def render_emerging(ctx: AppContext, week: str) -> None:
     if view.flags.empty:
         T.empty_state("No flags were submitted for this week.")
         return
-    res = _detect(ctx, week)
-    cand = res.candidates.copy()
-    flagged = set(zip(view.flags["store_id"], view.flags["issue_type_id"], strict=False))
-    cand["flagged"] = [(s, t) in flagged for s, t in zip(cand["store"], cand["type"], strict=False)]
+    cand_df = _detect(week)
+    if cand_df is None:
+        T.callout(
+            "Live detector re-run is disabled on this low-memory deployment and no precomputed candidate table was "
+            "found for this week. Showing the submitted flags and cited evidence records below.",
+            "info",
+            "Precomputed summary mode.",
+        )
+        cand = pd.DataFrame(columns=[*CANDIDATE_COLS, "flagged"])
+    else:
+        cand = cand_df.copy()
+        flagged = set(zip(view.flags["store_id"], view.flags["issue_type_id"], strict=False))
+        cand["flagged"] = [(s, t) in flagged for s, t in zip(cand["store"], cand["type"], strict=False)]
     stream = read_json("audit/stream.json")
     pub = {(f["as_of_week_start"], f["store_id"], f["issue_type_id"]) for f in stream.get("public_incident_flags", [])}
     inc = (read_json("phase3/score_public.json").get("incidents") or [{}])[0]
@@ -264,6 +341,9 @@ def render_emerging(ctx: AppContext, week: str) -> None:
             with st.expander(f"{len(ids)} evidence records"):
                 ev = fb.loc[[i for i in ids if i in fb.index], ["created_at", "channel", "text"]].reset_index()
                 st.dataframe(ev, hide_index=True, width="stretch")
+    if cand.empty:
+        st.caption("Detailed candidate scoring table is unavailable without precomputed candidates or a local run.")
+        return
     T.section(
         "All candidates this week", "Every store/issue pair the detector scored; flagged rows are the submitted flags."
     )
